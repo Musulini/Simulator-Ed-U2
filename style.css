@@ -1,0 +1,108 @@
+:root {
+    --bg-color: #f4f7f9;
+    --panel-color: #ffffff;
+    --primary-text: #2c3e50;
+    --water-color: #3498db;
+    --accent-red: #e74c3c;
+    --border-color: #dcdde1;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-container {
+    background: var(--panel-color);
+    width: 95%;
+    max-width: 1000px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--bg-color);
+}
+
+header h1 { margin: 0; font-size: 1.8rem; }
+header p { color: #7f8c8d; margin: 5px 0 15px 0; }
+
+.simulation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Canvas Estilo */
+.canvas-area {
+    background: #fdfdfd;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Paneles de Datos */
+.controls-area { display: flex; flex-direction: column; gap: 15px; }
+
+.data-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-text);
+}
+
+.physics-params ul { list-style: none; padding: 0; margin: 5px 0; font-size: 0.9rem; }
+
+.digital-clock {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 3rem;
+    color: var(--accent-red);
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.height-display {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.math-box {
+    background: #fff;
+    padding: 10px;
+    border: 1px dashed var(--border-color);
+    text-align: center;
+}
+
+/* Controles */
+.settings { display: flex; flex-direction: column; gap: 5px; }
+input[type=range] { width: 100%; cursor: pointer; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-primary { background: #27ae60; color: white; }
+.btn-secondary { background: #95a5a6; color: white; }
+button:hover { opacity: 0.9; transform: translateY(-2px); }
+button:active { transform: translateY(0); }

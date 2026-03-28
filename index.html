@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Torricelli | Laboratorio Virtual</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Renderizado de ecuaciones matemáticas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </head>
+  <body>
+    <div class="main-container">
+      <header>
+        <h1>Vaciado de Tanque: Ley de Torricelli</h1>
+        <p>Simulación física de flujo ideal</p>
+      </header>
+
+      <main class="simulation-grid">
+        <!-- Columna Izquierda: Visualización -->
+        <section class="canvas-area">
+          <canvas id="tankCanvas" width="350" height="500"></canvas>
+        </section>
+
+        <!-- Columna Derecha: Datos y Controles -->
+        <section class="controls-area">
+          <div class="data-card physics-params">
+            <h3>Parámetros del Sistema</h3>
+            <ul>
+              <li>Radio Tanque ($R$): <strong>0.59 m</strong></li>
+              <li>Radio Orificio ($r$): <strong>0.016 m</strong></li>
+              <li>Altura Inicial ($h_0$): <strong>1.8 m</strong></li>
+            </ul>
+          </div>
+
+          <div class="data-card monitor">
+            <div id="timer" class="digital-clock">00:00.00</div>
+            <div class="height-display">
+              Nivel: <span id="hValue">1.800</span> m
+            </div>
+          </div>
+
+          <div class="math-box">
+            <p>
+              $$\frac{dh}{dt} = - \frac{A_{orificio}}{A_{tanque}} \sqrt{2gh}$$
+            </p>
+            <small>Tiempo total: 6 min 51.86 s</small>
+          </div>
+
+          <div class="settings">
+            <label
+              >Velocidad de simulación: <span id="speedText">1</span>x</label
+            >
+            <input type="range" id="speedSlider" min="1" max="50" value="1" />
+          </div>
+
+          <div class="actions">
+            <button id="btnStart" class="btn-primary">Iniciar</button>
+            <button id="btnReset" class="btn-secondary">Reiniciar</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
